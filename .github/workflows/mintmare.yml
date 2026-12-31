@@ -1,0 +1,16 @@
+name: mintmare
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  mintmare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: stellar/stellar-cli@v30.1.0
+      - run: stellar contract build
+      - uses: stellar/quickstart@7d97eb9c6312bb276d2b61bc3aebb820ae664e72
+        with: { network: local, enable: "core,horizon,rpc" }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: npx --yes mintmare@0.1.0 run --network local

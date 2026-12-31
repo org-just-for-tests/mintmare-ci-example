@@ -1,0 +1,32 @@
+# Written by `mintmare init`. Every value is guessed from a name, so read them all.
+# Placeholders: {token} {payer} {admin} {first} {second} {claimer} {contract} {amount}
+# {amount*N} {now+N} {extra1} to {extra4}, and any name a step saves.
+name = "example_careful"
+wasm = "target/wasm32v1-none/release/example_careful.wasm"
+amount = "1000"   # whole tokens; the runner adds the decimals
+
+[deposit]
+fn = "deposit"
+as = "payer"
+[deposit.args]
+token = "{token}"
+from = "{payer}"
+amount = "{amount}"
+
+[payout]
+fn = "payout"
+as = "payer"
+[payout.args]
+payees = [
+  "{first}",
+  "{second}",
+]
+
+[claim]
+fn = "claim"
+as = "claimer"
+[claim.args]
+payee = "{claimer}"
+
+[books]   # what the contract believes it holds
+fn = "held"
