@@ -1,3 +1,4 @@
+# Runs on every pull request. It can also be started by hand from the Actions tab.
 name: mintmare
 on: [pull_request, workflow_dispatch]
 permissions:
